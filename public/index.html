@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROS link builder</title>
+<meta name="claude:search" content="A form that builds deep links into the Cyprus Airways PROS booking engine at book.cyprusairways.com from trip type, airports, dates, passengers and a promo code. A second step adds UTM campaign tags like Google's Campaign URL Builder, and a third turns the result into a short branded link with Rebrandly, with copy and open buttons and a list of recent links. Deep green and gold airline styling; also known as a booking deep link generator or campaign URL builder.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1613);--ink:light-dark(#13211c,#e6eee9);--mut:light-dark(#53635c,#9fb1a8);--g:light-dark(#0d4b3b,#0c3a2e);--g2:light-dark(#0a3a2d,#08261e);--gold:#c9a23f;--card:light-dark(#f2f5f1,#15211c);--line:light-dark(#cfd8d2,#2e3e37);--logo1:light-dark(#082d24,#f2f5f1);--logo2:light-dark(#217166,#7cc4b6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif",Georgia,serif;line-height:1.05;margin:0;font-weight:700}
+h2{font-size:clamp(26px,3.4vw,34px)}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(28px,4vw,56px)}
+.alt{background:var(--card)}
+input,select,button,textarea{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.brand{background:var(--bg);border-bottom:1px solid var(--line)}
+.brand .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.brand a{display:inline-flex;padding-block:10px}
+.brand svg{height:44px;width:auto;display:block}
+.brand .l1{fill:var(--logo1)}.brand .l2{fill:var(--logo2)}
+.brand span{color:var(--mut);font-size:14px;font-weight:600}
+.top{background:var(--g);color:#fff;padding-block:clamp(28px,5vw,56px) clamp(20px,3vw,32px)}
+.top h1{font-size:clamp(36px,5.5vw,52px)}
+.top p{margin:12px 0 0;color:#d6e5dd;max-width:62ch}
+.top nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px}
+.top nav a{color:var(--gold);font-weight:600;text-decoration:none;padding-block:10px}
+.top nav a:hover{text-decoration:underline}
+.top nav span{color:#d6e5dd;font-weight:400;margin-right:6px}
+</style>
+<div class="brand">
+  <div class="wrap">
+    <a href="https://www.cyprusairways.com/en/" rel="noopener"><svg role="img" aria-label="Cyprus Airways" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 64"><path class="l1" d="m169.52,34.2V15.78h-2.54v13.36c0,2.94-.41,3.88-1.59,5.2-1.13,1.27-2.77,1.77-4.63,1.77-3.35,0-5.58-2.11-5.54-7.09.05-6.01,6.04-11.29,6.04-11.29v-1.96h-6.94v1.96h4.57c-.14.16-6.21,5.48-6.21,12.12,0,3.41,1.31,8.35,7.63,8.35,2.63,0,5.51-1.31,6.94-4.02-.18,3.93,2.99,3.86,4.56,3.33v-1.72c-.86.24-2.29.42-2.29-1.6m10.74-13.29c0-2.22,1.47-3.45,4.74-3.45,1.91,0,4.04.5,5.17,1.04v-2.32c-1.41-.5-3.31-.82-4.99-.82-3.95,0-7.53,1.73-7.53,5.72,0,7.07,11.31,5.21,11.31,11.26,0,2-1.28,3.75-5.05,3.75-2.13,0-4.58-.59-6.45-1.63v2.38c1.77.77,4.13,1.36,6.31,1.36,5.08,0,7.76-2.63,7.76-6.13,0-7.27-11.27-5.81-11.27-11.17m-38.75-1.86l-.45-3.27h-4.89v1.95h2.94v20.06h2.54v-13.63c0-6.35,3.13-6.48,5.4-6.48.45,0,.91.05,1.23.09v-2.31c-.32-.05-.86-.09-1.18-.09-2.54,0-4.49,1.36-5.58,3.68m-20.15,17.05c-.69,0-2.87-.11-4.36-.34v-12.11c0-4.15,1.84-6.32,6.04-6.32s6.31,3.09,6.31,9.17-1.68,9.6-7.99,9.6m1.91-20.72c-1.82,0-3.27.41-4.36,1.09-.86.54-1.64,1.32-2.04,2.04l-.32-2.72h-5.02v1.95h2.93v29.85h2.54v-9.88c1.36.27,2.91.5,4.4.5,7.53,0,10.53-4.72,10.53-11.76,0-6.58-2.9-11.07-8.67-11.07m-47.04-1.26c3.12,0,5.15,1.82,5.95,4.42l2.21-.6c-.31-1.3-1.04-2.66-1.82-3.49-1.51-1.61-3.7-2.45-6.3-2.45-6.72,0-10.83,5.1-10.83,13.02s3.59,13.18,10.94,13.18c2.66,0,5.49-.99,6.95-2.08v-2.5c-1.88,1.44-4.56,2.28-6.54,2.28-6.35,0-8.77-4.37-8.77-10.93,0-7.09,3.19-10.86,8.22-10.86m29.52,23.53c0,4.13-.14,5.63-1.41,7.45-1.68,2.41-4.86,3.18-7.53,3.18-2.36,0-5.17-.5-6.81-1.32v-2.09c1.68.86,4.68,1.45,6.63,1.45,2.27,0,4.18-.68,5.36-2.18.95-1.23,1.23-2.23,1.23-5.68v-3.49c-1.5,2.45-4.18,3.22-6.85,3.22-2.27,0-4.4-.86-5.67-2.18-1.59-1.63-1.77-4-1.77-6.17v-14.07h2.54v13.89c0,2.5.23,3.86,1.32,4.99.95,1,2.41,1.45,4.08,1.45,1.86,0,3.63-.5,4.77-1.77,1.18-1.32,1.59-3,1.59-5.86v-12.71h2.54v21.87Z"/><path class="l2" d="m168.72,45.45c-.2-.14-.52-.23-.86-.23-1.91,0-3.92,2.13-3.92,4.7,0,1.25.57,1.88,1.52,1.88.71,0,1.25-.29,1.64-.74.41-.48.65-1.18.82-1.98l.79-3.63Zm.59,5.38c-.04.18-.07.41-.07.52,0,.25.14.36.41.36.25,0,.66-.14.86-.25l-.23,1.13c-.38.22-.9.38-1.38.38-.63,0-1.23-.29-1.4-.95-.52.57-1.43,1.02-2.47,1.02-1.79,0-2.88-1.23-2.88-3.08,0-3,2.47-5.92,5.79-5.92.59,0,1.32.14,1.82.41l.97-.25-1.43,6.64Zm-12.97-1.41c-.21.43-.47,1.15-.59,1.64.05-.57.04-1.18-.02-1.64l-.52-5.22h-1.61l.22,1.9-1.79,3.31c-.27.5-.55,1.18-.7,1.66,0-.48-.02-1.19-.07-1.63l-.61-5.24h-1.72l1.14,8.67h1.32l2.63-4.78.54,4.78h1.36l4.58-8.67h-1.49l-2.68,5.22Zm23.52-1.64c-.27,1.23-.55,2.22-1.02,2.88-.43.61-1.09,1.02-1.84,1.02-.41,0-.79-.11-1-.32-.23-.23-.34-.56-.34-.93,0-.31.09-.79.21-1.38l1.04-4.85h-1.75l-1.04,4.81c-.12.61-.23,1.18-.23,1.63,0,.68.3,1.25.73,1.63.43.38,1.09.7,1.91.7s1.89-.4,2.4-.92l-.16.73c-.16.77-.52,1.5-1.04,2.02-.32.32-.73.52-1.2.61-.17.03-.35.05-.55.05-.88,0-1.86-.23-2.58-.75l-.27,1.25c.74.46,1.73.67,2.63.7.03,0,.05,0,.07,0,.02,0,.04,0,.05,0,1.58,0,3.26-.73,4.05-2.17.33-.6.48-1.29.62-1.95,0,0,1.81-8.35,1.81-8.35h-1.75l-.77,3.58Zm9.45-2.56c.72,0,1.57.22,2.13.5l.25-1.2c-.54-.27-1.52-.48-2.29-.48-2.13,0-3.68,1.09-3.68,2.68,0,1.25.96,1.86,2,2.33,1.18.54,1.7.84,1.7,1.49,0,.73-.71,1.3-1.98,1.3-.88,0-1.86-.23-2.58-.75l-.27,1.25c.77.48,1.82.7,2.75.7,2.18,0,3.76-1.02,3.76-2.77,0-1.22-.84-1.79-2.2-2.43-.93-.43-1.52-.79-1.52-1.36,0-.7.75-1.25,1.93-1.25m-51.91-1.02h-2.99l-.27,1.27h1.23l-1.14,5.35c-.09.39-.13.71-.13.93,0,.9.61,1.29,1.45,1.29.48,0,1-.16,1.38-.38l.23-1.13c-.2.11-.61.25-.86.25-.27,0-.41-.11-.41-.36,0-.11.04-.34.07-.52l1.43-6.71Zm-8.59,1.25c-.2-.14-.52-.23-.86-.23-1.91,0-3.92,2.13-3.92,4.7,0,1.25.57,1.88,1.52,1.88.71,0,1.25-.29,1.65-.74.41-.48.64-1.18.82-1.98l.79-3.63Zm.59,5.38c-.03.18-.07.41-.07.52,0,.25.14.36.41.36.25,0,.66-.14.86-.25l-.23,1.13c-.38.22-.89.38-1.38.38-.63,0-1.23-.29-1.39-.95-.52.57-1.43,1.02-2.47,1.02-1.79,0-2.88-1.23-2.88-3.08,0-3,2.47-5.92,5.79-5.92.59,0,1.33.14,1.83.41l.97-.25-1.43,6.64Zm14.1-5.29v-1.34h-2.38l-.27,1.27h1.23l-1.59,7.41h1.75l.82-3.77c.27-1.25.54-2.41,1.18-3.06.34-.34.77-.54,1.38-.54.2,0,.47.04.55.05l.32-1.45c-.13-.03-.43-.07-.61-.07-1.11,0-1.9.64-2.4,1.5m-5.49-3.99c0,.66-.66,1.27-1.31,1.27-.48,0-.84-.36-.84-.84,0-.66.62-1.25,1.29-1.25.48,0,.86.34.86.82"/><path class="l1" d="m41.35,20.97c-3.11.57-6.74,1.91-8.51,2.51-.71.24-2.5.95-2.5.95,0,0,1.09-.83,1.92-1.36,1.87-1.18,5.2-2.4,7.28-3.83,5.33-3.64,5.7-6.47,5.7-6.47,0,0-2.8.4-6.16,2.58-1.26.82-3.53,2.31-5.26,4.4-4.1,4.96-8.39,7.23-10.94,9.09.31-.45.6-.91.9-1.36.09-.14.19-.28.28-.41.18-.26.37-.52.57-.77.05-.06.09-.12.14-.18.15-.2.31-.4.46-.59.03-.03.06-.07.08-.1,1.09-1.35,2.25-2.65,3.3-4.03.12-.15.23-.3.34-.44,1.78-2.43,3.18-5,3.28-8.05-.03-.01.03.01,0,0-2.9,1.3-5.96,5.23-7.46,8.55-1.04,2.3-1.53,5.75-3.11,7.8-1.05,1.35-2.97,2.46-4.56,3.77.86-1.43,1.33-3.09,1.36-3.18,2.19-7.64-.94-10.8-.94-10.8,0,0-2.06,1.62-1.82,6.57.03.69.26,1.43.41,2.1.15.68.33,1.36.46,2.04.27,1.44.07,2.7-.85,3.87-.7.89-1.54,1.59-2.36,2.36-1.77,1.63-3.58,3.37-4.8,5.46-2.39,4.1-2.57,7.51-2.57,7.51h1.28s.17-3.14,1.51-5.09c1.11-1.52,3.08-1.97,4.94-1.77,3.72.4,8.37,2.62,13.8-.36-3.85-2.22-9.92-1.72-11.88-1.51-.27.03-.54.06-.79.1-.43.06-.86.12-1.29.2-.66.12-1.33.25-1.98.44-.18.05-.36.11-.54.17-.04.01-.09.03-.13.05-.13.05-.26.1-.38.15-.11.05-.22.1-.34.16-.04.02-.08.04-.12.06-.15.08-.3.16-.44.25,1.16-1.97,2.46-3.21,3.44-3.92,2.31-1.66,4.72-1,9.14-.28,10.98,1.8,14.05-.72,14.05-.72,0,0-2.93-2.04-9.81-2.25-1.73-.05-4.29-.06-6.41.23-1.98.27-3.9.56-5.56,1.36.13-.12.19-.17.3-.28l.17-.14s0,0,0,0c.23-.19.54-.44.71-.58.79-.66,1.6-1.27,2.43-1.88,2.32-1.72,4.73-3.22,6.68-3.22,3.69,0,6.36,1.89,9.83,2.28,4.18.47,6.7-.53,6.7-.53,0,0-1.11-1.95-6.21-2.97-5.2-1.04-8.63-.37-11.29.43.93-.57,4.67-3.57,8.6-4.62,2.79-.75,6.07-.13,8.65-.33,1.56-.14,3.52-.48,5.01-.99,3.11-1.08,3.4-2.09,3.4-2.09,0,0-2.7-1.29-8.12-.29"/></svg></a>
+    <span>Marketing tools</span>
+  </div>
+</div>
+<header class="top">
+  <div class="wrap">
+    <h1>PROS link builder</h1>
+    <p>Build a deep link into the booking engine at book.cyprusairways.com, tag it for Google Analytics, then shorten it.</p>
+    <nav aria-label="Steps">
+      <a href="#s1"><span>Step 1</span>Booking link</a>
+      <a href="#s2"><span>Step 2</span>UTM tags</a>
+      <a href="#s3"><span>Step 3</span>Short link</a>
+      <a href="#s4"><span></span>Recent links</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.step{font-size:14px;font-weight:700;color:var(--mut);margin:0 0 6px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:24px}
+.lead{margin:8px 0 0;color:var(--mut);max-width:65ch}
+label,.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.f input,.f select{width:100%;height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.f input:disabled{opacity:.7}
+.f small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.grid{display:grid;gap:18px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-bottom:22px}
+.route{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:end;margin-bottom:22px}
+.swap{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:20px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:22px;background:var(--bg)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{margin:0;padding:0 18px;height:42px;display:flex;align-items:center;border-radius:9px;cursor:pointer;font-size:16px}
+.seg input:checked+label{background:var(--g);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--gold);outline-offset:1px}
+.pax{display:grid;gap:14px 16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+.stp{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.stp button{border:0;background:transparent;color:var(--ink);font-size:20px;cursor:pointer;height:46px}
+.stp button:hover{background:var(--card)}
+.stp input{border:0;border-inline:1px solid var(--line);text-align:center;height:46px;width:100%;background:transparent;color:var(--ink);-moz-appearance:textfield}
+.stp input::-webkit-inner-spin-button,.stp input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;width:fit-content}
+details .note{color:var(--mut);font-size:14px;margin:4px 0 14px}
+.res{margin-top:28px;background:var(--g2);color:#fff;border-radius:14px;padding:clamp(16px,2.5vw,24px)}
+.res h3{margin:0;font-size:16px;color:#d6e5dd;font-weight:600}
+.url{font-size:15px;line-height:1.5;overflow-wrap:anywhere;user-select:all;background:rgba(255,255,255,.08);padding:14px;border-radius:8px;margin:10px 0 14px;min-height:52px}
+.url.empty{color:#a9c2b7;user-select:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{height:44px;padding:0 20px;border-radius:10px;border:0;background:var(--gold);color:#1c1604;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;font-size:16px}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn[aria-disabled=true],.btn:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+.msgs{list-style:none;padding:0;margin:12px 0 0;font-size:15px}
+.msgs li{padding:2px 0}
+.msgs .err{color:#ffb4a8}.msgs .err::before{content:"Fix: ";font-weight:700}
+.msgs .warn{color:#f3d27a}.msgs .warn::before{content:"Check: ";font-weight:700}
+.params{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;font-size:13px}
+.params span{background:rgba(255,255,255,.1);border-radius:6px;padding:3px 8px}
+.params b{color:var(--gold);font-weight:600}
+</style>
+<main>
+<section id="s1" class="band">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="step">Step 1</p>
+        <h2>Booking link</h2>
+        <p class="lead">Opens the flight results page with the route, dates, passengers and promo already set. Type any 3-letter airport code; the list holds the airports in the current Cyprus Airways schedule.</p>
+      </div>
+      <button type="button" class="btn line" id="reset">Reset to example</button>
+    </div>
+
+    <form id="bk" autocomplete="off">
+      <div class="seg" role="radiogroup" aria-label="Trip type">
+        <input type="radio" name="trip" id="tOw" value="ow"><label for="tOw">One way</label>
+        <input type="radio" name="trip" id="tRt" value="rt"><label for="tRt">Round trip</label>
+      </div>
+
+      <div class="route">
+        <div class="f"><label for="from">From</label><input id="from" list="aps" placeholder="LCA" spellcheck="false"></div>
+        <button type="button" class="swap" id="swap" aria-label="Swap From and To">⇄</button>
+        <div class="f"><label for="to">To</label><input id="to" list="aps" placeholder="BCN" spellcheck="false"></div>
+      </div>
+      <datalist id="aps"></datalist>
+
+      <div class="grid">
+        <div class="f"><label for="dep">Departure</label><input type="date" id="dep"></div>
+        <div class="f" id="retWrap"><label for="ret">Return</label><input type="date" id="ret"></div>
+        <div class="f"><label for="promo">Promo code</label><input id="promo" placeholder="Optional" spellcheck="false"><small>Sent as discount=PROMOTION:code</small></div>
+      </div>
+
+      <p class="lbl">Passengers</p>
+      <div class="pax">
+        <div><label for="adults">Adults</label><div class="stp"><button type="button" data-f="adults" data-d="-1" aria-label="Fewer adults">−</button><input type="number" id="adults" min="0" max="9" inputmode="numeric"><button type="button" data-f="adults" data-d="1" aria-label="More adults">+</button></div></div>
+        <div><label for="children">Children</label><div class="stp"><button type="button" data-f="children" data-d="-1" aria-label="Fewer children">−</button><input type="number" id="children" min="0" max="9" inputmode="numeric"><button type="button" data-f="children" data-d="1" aria-label="More children">+</button></div></div>
+        <div><label for="infants">Infants</label><div class="stp"><button type="button" data-f="infants" data-d="-1" aria-label="Fewer infants">−</button><input type="number" id="infants" min="0" max="9" inputmode="numeric"><button type="button" data-f="infants" data-d="1" aria-label="More infants">+</button></div></div>
+      </div>
+
+      <details id="morePax">
+        <summary>More passenger types</summary>
+        <p class="note">Seniors, youth, students and residents are separate fare types in the booking engine. Leave them at 0 unless those fares are on sale.</p>
+        <div class="pax">
+          <div><label for="seniors">Seniors</label><div class="stp"><button type="button" data-f="seniors" data-d="-1" aria-label="Fewer seniors">−</button><input type="number" id="seniors" min="0" max="9" inputmode="numeric"><button type="button" data-f="seniors" data-d="1" aria-label="More seniors">+</button></div></div>
+          <div><label for="youth">Youth</label><div class="stp"><button type="button" data-f="youth" data-d="-1" aria-label="Fewer youth">−</button><input type="number" id="youth" min="0" max="9" inputmode="numeric"><button type="button" data-f="youth" data-d="1" aria-label="More youth">+</button></div></div>
+          <div><label for="students">Students</label><div class="stp"><button type="button" data-f="students" data-d="-1" aria-label="Fewer students">−</button><input type="number" id="students" min="0" max="9" inputmode="numeric"><button type="button" data-f="students" data-d="1" aria-label="More students">+</button></div></div>
+          <div><label for="residents">Residents</label><div class="stp"><button type="button" data-f="residents" data-d="-1" aria-label="Fewer residents">−</button><input type="number" id="residents" min="0" max="9" inputmode="numeric"><button type="button" data-f="residents" data-d="1" aria-label="More residents">+</button></div></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Advanced</summary>
+        <p class="note">Only lang=en and pointOfSale=CY have been tested against the booking engine.</p>
+        <div class="grid">
+          <div class="f"><label for="lang">Language</label>
+            <select id="lang"><option value="en">English (en)</option><option value="el">Greek (el)</option><option value="de">German (de)</option><option value="fr">French (fr)</option><option value="it">Italian (it)</option><option value="es">Spanish (es)</option><option value="ru">Russian (ru)</option></select></div>
+          <div class="f"><label for="pos">Point of sale</label><input id="pos" spellcheck="false"></div>
+        </div>
+      </details>
+    </form>
+
+    <div class="res" aria-live="polite">
+      <h3>Booking link</h3>
+      <p class="url mono" id="bkUrl"></p>
+      <div class="acts">
+        <button type="button" class="btn" id="bkCopy">Copy link</button>
+        <a class="btn ghost" id="bkOpen" target="_blank" rel="noopener">Open in booking engine</a>
+        <a class="btn ghost" href="#s2">Add UTM tags</a>
+      </div>
+      <ul class="msgs" id="bkMsg"></ul>
+      <div class="params mono" id="bkParams"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;font-size:15px;margin:0 0 14px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--g)}
+.req{color:var(--gold);font-weight:700}
+.ex{font-size:13px;color:var(--mut);margin:-8px 0 18px}
+</style>
+<section id="s2" class="band alt">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="step">Step 2</p>
+        <h2>UTM tags</h2>
+        <p class="lead">Adds campaign parameters so Google Analytics can tell which post, email or ad brought the visit, the same fields as Google's Campaign URL Builder.</p>
+      </div>
+    </div>
+
+    <form id="ut" autocomplete="off">
+      <label class="chk" for="useBk"><input type="checkbox" id="useBk"> Use the booking link from step 1</label>
+      <div class="f" style="margin-bottom:22px"><label for="base">Website URL <span class="req">*</span></label><input id="base" type="url" placeholder="https://www.cyprusairways.com/en/" spellcheck="false"><small>Untick the box above to tag any other page.</small></div>
+
+      <div class="grid">
+        <div class="f"><label for="src">Campaign source <span class="req">*</span></label><input id="src" list="srcs" spellcheck="false"><small>Where it's posted: facebook, newsletter, google</small></div>
+        <div class="f"><label for="med">Campaign medium <span class="req">*</span></label><input id="med" list="meds" spellcheck="false"><small>The channel type: email, cpc, paid_social</small></div>
+        <div class="f"><label for="camp">Campaign name <span class="req">*</span></label><input id="camp" spellcheck="false"><small>The promotion: bcn2027, spring_sale</small></div>
+        <div class="f"><label for="cid">Campaign ID</label><input id="cid" spellcheck="false"><small>utm_id, for ads cost data import</small></div>
+        <div class="f"><label for="term">Campaign term</label><input id="term" spellcheck="false"><small>Paid search keyword</small></div>
+        <div class="f"><label for="cont">Campaign content</label><input id="cont" spellcheck="false"><small>Tells apart ads or links: banner, story_link</small></div>
+      </div>
+      <p class="ex" id="exNote">Source, medium and campaign start with example values.</p>
+      <datalist id="srcs"><option value="facebook"><option value="instagram"><option value="tiktok"><option value="linkedin"><option value="google"><option value="newsletter"><option value="whatsapp"><option value="sms"><option value="partner"></datalist>
+      <datalist id="meds"><option value="email"><option value="cpc"><option value="paid_social"><option value="social"><option value="display"><option value="referral"><option value="sms"><option value="affiliate"><option value="qr"></datalist>
+      <label class="chk" for="clean"><input type="checkbox" id="clean"> Lowercase and replace spaces with underscores</label>
+    </form>
+
+    <div class="res" aria-live="polite">
+      <h3>Tagged link</h3>
+      <p class="url mono" id="utUrl"></p>
+      <div class="acts">
+        <button type="button" class="btn" id="utCopy">Copy tagged link</button>
+        <a class="btn ghost" id="utOpen" target="_blank" rel="noopener">Open</a>
+      </div>
+      <ul class="msgs" id="utMsg"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.soon{border:2px dashed var(--line);border-radius:14px;padding:clamp(16px,2.5vw,24px)}
+.soon p{margin:0;max-width:70ch}
+.soon a{color:inherit;font-weight:700}
+.f select:disabled{opacity:.7}
+</style>
+<section id="s3" class="band">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="step">Step 3</p>
+        <h2>Short link</h2>
+        <p class="lead">Turns the link into a short branded link with Rebrandly. Each click on Create makes a new Rebrandly link, so a link you already shortened in this browser is reused.</p>
+      </div>
+    </div>
+
+    <div class="soon" id="rbOff">
+      <p>Short links are created on <a href="https://linkbuilder.cyprusairways.com/">linkbuilder.cyprusairways.com</a>, where the Rebrandly API key is kept on the server. Steps 1 and 2 work here as usual.</p>
+    </div>
+
+    <div id="rbOn" hidden>
+      <form id="rb" autocomplete="off">
+        <div class="seg" role="radiogroup" aria-label="Link to shorten">
+          <input type="radio" name="rsrc" id="rSrcT" value="t"><label for="rSrcT">Tagged link (step 2)</label>
+          <input type="radio" name="rsrc" id="rSrcB" value="b"><label for="rSrcB">Booking link (step 1)</label>
+        </div>
+        <div class="grid">
+          <div class="f"><label for="rbDom">Branded domain</label><select id="rbDom"><option value="">Loading domains…</option></select></div>
+          <div class="f"><label for="rbSlug">Slashtag</label><input id="rbSlug" spellcheck="false" maxlength="50"><small>Optional. Letters, digits, - and _. Blank gives a random one.</small></div>
+          <div class="f"><label for="rbTitle">Title in Rebrandly</label><input id="rbTitle" spellcheck="false" maxlength="200"><small>Optional. Defaults to the route and dates.</small></div>
+        </div>
+      </form>
+      <div class="res" aria-live="polite">
+        <h3>Short link</h3>
+        <p class="url mono" id="rbUrl"></p>
+        <div class="acts">
+          <button type="button" class="btn" id="rbGo">Create short link</button>
+          <button type="button" class="btn ghost" id="rbCopy">Copy short link</button>
+          <a class="btn ghost" id="rbOpen" target="_blank" rel="noopener">Open</a>
+        </div>
+        <ul class="msgs" id="rbMsg"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rec{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rec li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.rec .lb{font-weight:700}
+.rec .tm{color:var(--mut);font-size:13px}
+.rec .u{grid-column:1/-1;font-size:13px;color:var(--mut);overflow-wrap:anywhere}
+.rec .acts{gap:8px}
+.rec .btn{height:44px;padding:0 14px;font-size:14px}
+.empty-rec{color:var(--mut);margin:0}
+@media(max-width:600px){.rec li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="s4" class="band alt">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Recent links</h2>
+        <p class="lead">Every link you copy is kept here, in this browser only.</p>
+      </div>
+      <button type="button" class="btn line" id="clr">Clear list</button>
+    </div>
+    <ul class="rec" id="rec"></ul>
+  </div>
+</section>
+</main>
+
+<style>
+.ref{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.ref pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
+.ref dl{margin:8px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+.ref dt{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--g)}
+:root[data-theme=dark] .ref dt{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ref dt{color:var(--gold)}}
+.ref dd{margin:0}
+footer h2{font-size:26px}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <h2>Link format</h2>
+    <div class="ref">
+      <div>
+        <pre class="mono">https://book.cyprusairways.com/booking/dl
+?step=flights
+&amp;search=LCA.BCN.2027-01-17*BCN.LCA.2027-01-20
+&amp;adults=1&amp;children=0&amp;infants=0
+&amp;seniors=0&amp;youth=0&amp;students=0&amp;residents=0
+&amp;lang=en
+&amp;discount=PROMOTION:BCN2027
+&amp;pointOfSale=CY</pre>
+      </div>
+      <dl>
+        <dt>search</dt><dd>One leg per trip direction as FROM.TO.YYYY-MM-DD, legs joined by *. One way has a single leg.</dd>
+        <dt>adults…residents</dt><dd>Passenger counts by fare type.</dd>
+        <dt>discount</dt><dd>PROMOTION: followed by the promo code. Leave out for no promo.</dd>
+        <dt>lang</dt><dd>Booking engine language.</dd>
+        <dt>pointOfSale</dt><dd>Market and currency context; CY for the main site.</dd>
+      </dl>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const BASE = 'https://book.cyprusairways.com/booking/dl';
+const AP = [["LCA","Larnaca","Cyprus"],["PFO","Paphos","Cyprus"],["ATH","Athens","Greece"],["SKG","Thessaloniki","Greece"],["HER","Heraklion","Greece"],["RHO","Rhodes","Greece"],["JTR","Santorini","Greece"],["PVK","Preveza","Greece"],["JSI","Skiathos","Greece"],["BCN","Barcelona","Spain"],["CDG","Paris","France"],["FCO","Rome","Italy"],["MXP","Milan","Italy"],["VCE","Venice","Italy"],["MUC","Munich","Germany"],["STN","London Stansted","United Kingdom"],["TLV","Tel Aviv","Israel"],["BEY","Beirut","Lebanon"],["AMM","Amman","Jordan"],["DXB","Dubai","United Arab Emirates"],["KWI","Kuwait","Kuwait"],["MCT","Muscat","Oman"],["MED","Madinah","Saudi Arabia"]];
+const PAX = ['adults','children','infants','seniors','youth','students','residents'];
+const KEY = 'cy-pros-link-builder-v1', RKEY = 'cy-pros-link-builder-recent-v1';
+const DEF = {trip:'rt',from:'LCA',to:'BCN',dep:'2027-01-17',ret:'2027-01-20',adults:1,children:0,infants:0,seniors:0,youth:0,students:0,residents:0,promo:'BCN2027',lang:'en',pos:'CY',useBk:true,base:'',src:'newsletter',med:'email',camp:'bcn2027',cid:'',term:'',cont:'',clean:true};
+
+/*CORE*/
+function iata(v){
+  v = String(v||'').trim();
+  const m = v.toUpperCase().match(/^([A-Z]{3})(?![A-Z])/);
+  if (m) return m[1];
+  const lc = v.toLowerCase();
+  const a = lc && AP.find(a => a[1].toLowerCase() === lc || a[1].toLowerCase().startsWith(lc) && lc.length > 3);
+  return a ? a[0] : '';
+}
+function num(v){ const n = parseInt(v, 10); return isNaN(n) || n < 0 ? 0 : Math.min(n, 9); }
+function enc(v){ return encodeURIComponent(v).replace(/%3A/gi, ':'); }
+function buildBooking(s, today){
+  const errs = [], warns = [];
+  const from = iata(s.from), to = iata(s.to), rt = s.trip === 'rt';
+  if (!from) errs.push('From needs a 3-letter airport code.');
+  if (!to) errs.push('To needs a 3-letter airport code.');
+  if (from && to && from === to) errs.push('From and To are the same airport.');
+  if (!s.dep) errs.push('Pick a departure date.');
+  if (rt && !s.ret) errs.push('Pick a return date, or switch to one way.');
+  if (rt && s.dep && s.ret && s.ret < s.dep) errs.push('Return date is before the departure date.');
+  if (s.dep && today && s.dep < today) warns.push('Departure date is in the past.');
+  const P = {}; PAX.forEach(k => P[k] = num(s[k]));
+  const total = PAX.reduce((t, k) => t + P[k], 0);
+  if (total - P.infants === 0) errs.push('Add at least one passenger.');
+  if (total > 9) warns.push('More than 9 passengers; the booking engine may refuse it.');
+  if (P.infants > P.adults + P.seniors) warns.push('Each infant needs an adult or senior on the booking.');
+  if (errs.length) return {url:'', errs, warns, params:[], from, to};
+  const legs = [from + '.' + to + '.' + s.dep];
+  if (rt) legs.push(to + '.' + from + '.' + s.ret);
+  const params = [['step','flights'], ['search', legs.join('*')]];
+  PAX.forEach(k => params.push([k, String(P[k])]));
+  params.push(['lang', s.lang || 'en']);
+  const promo = String(s.promo || '').replace(/\s+/g, '');
+  if (promo) params.push(['discount', 'PROMOTION:' + promo]);
+  params.push(['pointOfSale', String(s.pos || 'CY').trim().toUpperCase() || 'CY']);
+  return {url: BASE + '?' + params.map(([k, v]) => k + '=' + enc(v)).join('&'), errs, warns, params, from, to, promo};
+}
+function tidy(v, clean){ v = String(v || '').trim(); return clean ? v.toLowerCase().replace(/\s+/g, '_') : v; }
+function buildUtm(base, u, clean){
+  const errs = [], warns = [];
+  base = String(base || '').trim();
+  if (!base) errs.push('Add a website URL, or build a booking link in step 1.');
+  else if (!/^https?:\/\/[^\s/]+\.[^\s]+/i.test(base)) errs.push('Website URL must start with https:// and be a full address.');
+  const pairs = [['utm_source', u.src], ['utm_medium', u.med], ['utm_campaign', u.camp], ['utm_id', u.cid], ['utm_term', u.term], ['utm_content', u.cont]].map(([k, v]) => [k, tidy(v, clean)]);
+  if (!pairs[0][1]) errs.push('Campaign source is required.');
+  if (!pairs[1][1]) errs.push('Campaign medium is required.');
+  if (!pairs[2][1]) errs.push('Campaign name is required.');
+  if (!clean && pairs.some(([, v]) => /[A-Z]/.test(v))) warns.push('Capital letters count as different values in Google Analytics.');
+  if (errs.length) return {url:'', errs, warns};
+  const h = base.indexOf('#'), hash = h < 0 ? '' : base.slice(h);
+  let b = h < 0 ? base : base.slice(0, h);
+  const q = b.indexOf('?');
+  let path = q < 0 ? b : b.slice(0, q);
+  let qs = q < 0 ? [] : b.slice(q + 1).split('&').filter(p => p && !/^utm_/i.test(p));
+  const had = q >= 0 && b.slice(q + 1).split('&').some(p => /^utm_/i.test(p));
+  if (had) warns.push('The URL already had UTM tags; they were replaced.');
+  qs = qs.concat(pairs.filter(([, v]) => v).map(([k, v]) => k + '=' + encodeURIComponent(v)));
+  return {url: path + '?' + qs.join('&') + hash, errs, warns};
+}
+/*END*/
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const fmtD = s => { if (!s) return ''; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}); };
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const TXT = ['from','to','dep','ret','promo','lang','pos','base','src','med','camp','cid','term','cont'].concat(PAX);
+
+$('aps').innerHTML = AP.map(a => '<option value="' + a[0] + '" label="' + a[1] + ', ' + a[2] + '"></option>').join('');
+
+function read(){
+  const s = {trip: $('tRt').checked ? 'rt' : 'ow', useBk: $('useBk').checked, clean: $('clean').checked};
+  TXT.forEach(k => s[k] = $(k).value);
+  return s;
+}
+function apply(s){
+  $(s.trip === 'ow' ? 'tOw' : 'tRt').checked = true;
+  $('useBk').checked = !!s.useBk; $('clean').checked = !!s.clean;
+  TXT.forEach(k => $(k).value = s[k] == null ? '' : s[k]);
+  $('base').value = s.useBk ? '' : (s.baseOwn || '');
+  if (PAX.slice(3).some(k => num(s[k]) > 0)) $('morePax').open = true;
+}
+function msgs(el, r){
+  el.textContent = '';
+  r.errs.forEach(t => { const li = document.createElement('li'); li.className = 'err'; li.textContent = t; el.appendChild(li); });
+  r.warns.forEach(t => { const li = document.createElement('li'); li.className = 'warn'; li.textContent = t; el.appendChild(li); });
+}
+function out(el, open, copy, url, empty){
+  el.textContent = url || empty;
+  el.classList.toggle('empty', !url);
+  if (url) open.href = url; else open.removeAttribute('href');
+  open.setAttribute('aria-disabled', url ? 'false' : 'true');
+  copy.disabled = !url;
+}
+let bk = {}, ut = {};
+const API = /(^|\.)cyprusairways\.(com|cy)$/i.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const RBKEY = 'cy-pros-link-builder-rb-v1';
+let rb = {url: '', src: ''};
+function rbSrc(){ return $('rSrcB').checked ? bk.url : ut.url; }
+function rbSync(s){
+  const src = rbSrc();
+  $('rbSlug').placeholder = tidy(s.camp || s.promo || 'bcn2027', true).replace(/[^a-z0-9_-]/g, '');
+  $('rbTitle').placeholder = bk.url ? label() : '';
+  $('rbGo').disabled = !src || $('rbGo').dataset.busy === '1';
+  if (rb.url && rb.src !== src) rb = {url: '', src: ''};
+  out($('rbUrl'), $('rbOpen'), $('rbCopy'), rb.url, src ? 'Ready. Create the short link when the link above is final.' : ($('rSrcB').checked ? 'Finish the booking link in step 1 first.' : 'Finish the tagged link in step 2 first, or shorten the booking link.'));
+  store.set(RBKEY, {dom: $('rbDom').dataset.want || $('rbDom').value, src: $('rSrcB').checked ? 'b' : 't'});
+}
+async function loadDomains(){
+  const sel = $('rbDom'), want = sel.dataset.want || '';
+  try {
+    const r = await fetch('/api/domains', {credentials: 'same-origin'});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || ('error ' + r.status));
+    sel.textContent = '';
+    d.domains.concat([{fullName: ''}]).forEach(x => { const o = document.createElement('option'); o.value = x.fullName; o.textContent = x.fullName || 'rebrand.ly (default)'; sel.appendChild(o); });
+    if ([...sel.options].some(o => o.value === want)) sel.value = want;
+    delete sel.dataset.want;
+  } catch (e) {
+    sel.textContent = ''; const o = document.createElement('option'); o.value = ''; o.textContent = 'rebrand.ly (default)'; sel.appendChild(o);
+    msgs($('rbMsg'), {errs: [], warns: ['Could not load your Rebrandly domains (' + (e instanceof TypeError ? 'sign-in may have expired, reload the page' : e.message) + ').']});
+  }
+}
+async function shorten(){
+  const src = rbSrc(), dom = $('rbDom').value, slug = $('rbSlug').value.trim(), go = $('rbGo');
+  if (!src) return;
+  const hit = store.get(RKEY, []).find(e => e.short && e.shortFor === src && (e.shortDom || '') === dom && (!slug || e.shortSlug === slug));
+  if (hit) { rb = {url: hit.short, src}; update(); msgs($('rbMsg'), {errs: [], warns: ['Already shortened in this browser, so the existing short link is shown.']}); return; }
+  go.dataset.busy = '1'; go.disabled = true; go.textContent = 'Creating…';
+  try {
+    const r = await fetch('/api/shorten', {method: 'POST', credentials: 'same-origin', headers: {'content-type': 'application/json'}, body: JSON.stringify({destination: src, domain: dom, slashtag: slug, title: $('rbTitle').value.trim() || label()})});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || ('Error ' + r.status));
+    rb = {url: d.shortUrl, src};
+    addRecent(src === ut.url && !!ut.url, {url: d.shortUrl, dom, slug: d.slashtag || slug, src});
+    $('rbSlug').value = '';
+    msgs($('rbMsg'), {errs: [], warns: []});
+  } catch (e) {
+    msgs($('rbMsg'), {errs: [e instanceof TypeError ? 'Could not reach the server. Your sign-in may have expired: reload the page.' : e.message], warns: []});
+  } finally {
+    delete go.dataset.busy; go.textContent = 'Create short link'; update();
+  }
+}
+function update(){
+  const s = read(), t = todayStr();
+  $('retWrap').hidden = s.trip !== 'rt';
+  $('dep').min = t; $('ret').min = s.dep || t;
+  bk = buildBooking(s, t);
+  out($('bkUrl'), $('bkOpen'), $('bkCopy'), bk.url, 'Fill in the fields above to build the link.');
+  msgs($('bkMsg'), bk);
+  const P = $('bkParams'); P.textContent = '';
+  bk.params.forEach(([k, v]) => { const sp = document.createElement('span'), b = document.createElement('b'); b.textContent = k; sp.append(b, ' ' + v); P.appendChild(sp); });
+  $('base').disabled = s.useBk;
+  if (s.useBk) $('base').value = bk.url;
+  $('camp').placeholder = s.promo ? tidy(s.promo, true) : 'bcn2027';
+  ut = buildUtm(s.useBk ? bk.url : s.base, s, s.clean);
+  if (s.useBk && !bk.url) ut = {url:'', errs:['Finish the booking link in step 1 first.'], warns:[]};
+  out($('utUrl'), $('utOpen'), $('utCopy'), ut.url, 'Fill in source, medium and campaign to build the tagged link.');
+  msgs($('utMsg'), ut);
+  if (API) rbSync(s);
+  const saved = Object.assign({}, s);
+  delete saved.base;
+  saved.baseOwn = s.useBk ? (store.get(KEY, {}).baseOwn || '') : s.base;
+  store.set(KEY, saved);
+}
+
+async function copy(text, btn){
+  const label = btn.textContent;
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch (e2) {}
+    ta.remove();
+  }
+  btn.textContent = ok ? 'Copied' : 'Select the link and copy it';
+  setTimeout(() => { btn.textContent = label; }, 1600);
+  return ok;
+}
+function label(){
+  const s = read();
+  let l = (bk.from || '') + ' → ' + (bk.to || '') + '  ' + fmtD(s.dep) + (s.trip === 'rt' && s.ret ? ' – ' + fmtD(s.ret) : ' one way');
+  if (bk.promo) l += ' · ' + bk.promo;
+  return l;
+}
+function addRecent(tagged, short){
+  if (!bk.url && !tagged) return;
+  const s = read();
+  const e = {t: Date.now(), label: bk.url ? label() : 'Tagged link', booking: bk.url || '', tagged: tagged ? ut.url : '', utm: tagged ? tidy(s.src, s.clean) + ' / ' + tidy(s.med, s.clean) + ' / ' + tidy(s.camp, s.clean) : ''};
+  let r = store.get(RKEY, []);
+  const old = r.find(x => x.booking === e.booking && x.tagged === e.tagged);
+  if (old && old.short && !short) short = {url: old.short, dom: old.shortDom, slug: old.shortSlug, src: old.shortFor};
+  if (short) { e.short = short.url; e.shortDom = short.dom; e.shortSlug = short.slug; e.shortFor = short.src; }
+  r = r.filter(x => x !== old);
+  r.unshift(e); r = r.slice(0, 20);
+  store.set(RKEY, r); renderRecent();
+}
+function renderRecent(){
+  const r = store.get(RKEY, []), ul = $('rec');
+  ul.textContent = '';
+  $('clr').hidden = !r.length;
+  if (!r.length) { const p = document.createElement('p'); p.className = 'empty-rec'; p.textContent = 'Nothing yet. Copy a booking or tagged link and it will show up here.'; ul.appendChild(p); return; }
+  r.forEach((e, i) => {
+    const li = document.createElement('li');
+    const info = document.createElement('div');
+    const lb = document.createElement('div'); lb.className = 'lb'; lb.textContent = e.label;
+    const tm = document.createElement('div'); tm.className = 'tm';
+    tm.textContent = new Date(e.t).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) + (e.utm ? ' · ' + e.utm : '');
+    info.append(lb, tm);
+    const acts = document.createElement('div'); acts.className = 'acts';
+    if (e.booking) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn line'; b.textContent = 'Copy booking link'; b.onclick = () => copy(e.booking, b); acts.appendChild(b); }
+    if (e.tagged) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn line'; b.textContent = 'Copy tagged link'; b.onclick = () => copy(e.tagged, b); acts.appendChild(b); }
+    if (e.short) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn line'; b.textContent = 'Copy short link'; b.onclick = () => copy(e.short, b); acts.appendChild(b); }
+    const u = document.createElement('div'); u.className = 'u mono'; u.textContent = e.short ? e.short + '  →  ' + (e.shortFor || '') : (e.tagged || e.booking);
+    li.append(info, acts, u);
+    ul.appendChild(li);
+  });
+}
+
+document.addEventListener('input', e => { if (e.target.closest('form')) update(); });
+document.addEventListener('change', e => { if (e.target.closest('form')) update(); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-f]'); if (!b) return;
+  const inp = $(b.dataset.f); inp.value = Math.max(0, Math.min(9, num(inp.value) + Number(b.dataset.d))); update();
+});
+$('swap').addEventListener('click', () => { const a = $('from').value; $('from').value = $('to').value; $('to').value = a; update(); });
+$('useBk').addEventListener('change', () => { if (!$('useBk').checked) $('base').value = store.get(KEY, {}).baseOwn || ''; update(); });
+$('bkCopy').addEventListener('click', async () => { if (bk.url && await copy(bk.url, $('bkCopy'))) addRecent(false); });
+$('utCopy').addEventListener('click', async () => { if (ut.url && await copy(ut.url, $('utCopy'))) addRecent(true); });
+$('reset').addEventListener('click', () => { apply(DEF); $('exNote').hidden = false; update(); });
+$('clr').addEventListener('click', () => { store.set(RKEY, []); renderRecent(); });
+
+['bk', 'ut', 'rb'].forEach(id => $(id).addEventListener('submit', e => e.preventDefault()));
+const saved = store.get(KEY, null);
+apply(Object.assign({}, DEF, saved || {}));
+if (saved) $('exNote').hidden = true;
+const rbs = store.get(RBKEY, {});
+$(rbs.src === 'b' ? 'rSrcB' : 'rSrcT').checked = true;
+$('rbOff').hidden = API; $('rbOn').hidden = !API;
+if (API) {
+  $('rbDom').dataset.want = rbs.dom || '';
+  $('rbGo').addEventListener('click', shorten);
+  $('rbCopy').addEventListener('click', () => { if (rb.url) copy(rb.url, $('rbCopy')); });
+  $('rbDom').addEventListener('change', () => { delete $('rbDom').dataset.want; });
+  loadDomains();
+}
+update();
+renderRecent();
+}
+</script>
+</body>
+</html>

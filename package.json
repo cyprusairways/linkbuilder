@@ -1,0 +1,14 @@
+{
+  "name": "linkbuilder",
+  "private": true,
+  "type": "module",
+  "description": "Cyprus Airways link builder: PROS booking engine deep links, UTM tags and Rebrandly short links",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node test/links.test.cjs && node test/worker.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}
