@@ -3,12 +3,12 @@
   "name": "linkbuilder",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
-  // It@cyprusairways.com's Account (holds the cyprusairways.com zone)
+  // It@cyprusairways.com's Account (holds the cyprusairways.cy zone)
   "account_id": "23b9acc178685fd4301d919eddef138f",
   // Only reachable on our own domain, never on a public workers.dev address.
   "workers_dev": false,
   "preview_urls": false,
-  "routes": [{ "pattern": "linkbuilder.cyprusairways.com", "custom_domain": true }],
+  "routes": [{ "pattern": "linkbuilder.cyprusairways.cy", "custom_domain": true }],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
@@ -17,8 +17,11 @@
   },
   "observability": { "enabled": true },
   "vars": {
-    // Set both after creating the Cloudflare Access app (see README) to verify sign-ins on /api/* too.
-    "ACCESS_TEAM_DOMAIN": "",
+    // The API answers only on this host and only to the page itself.
+    "APP_HOST": "linkbuilder.cyprusairways.cy",
+    // Short links stay off until ACCESS_AUD is filled in from the Cloudflare Access app (see README).
+    "REQUIRE_ACCESS": "true",
+    "ACCESS_TEAM_DOMAIN": "calm-art-1ba3.cloudflareaccess.com",
     "ACCESS_AUD": "",
     // Rebrandly workspace id, only if links should go to a workspace other than the default.
     "REBRANDLY_WORKSPACE": ""

@@ -12,9 +12,9 @@ globalThis.fetch = async (u, o = {}) => {
   if (b.slashtag === 'taken') return new Response(JSON.stringify({ code: 'AlreadyExists', message: 'Already exists' }), { status: 403 });
   return new Response(JSON.stringify({ id: 'l1', shortUrl: (b.domain?.fullName || 'rebrand.ly') + '/' + (b.slashtag || 'x1y2'), slashtag: b.slashtag || 'x1y2', domain: { fullName: b.domain?.fullName || 'rebrand.ly' } }));
 };
-const env = { REBRANDLY_API_KEY: 'test-key', ASSETS: { fetch: async () => new Response('asset') } };
+const env = { REBRANDLY_API_KEY: 'test-key', REQUIRE_ACCESS: 'false', APP_HOST: 'linkbuilder.cyprusairways.cy', ASSETS: { fetch: async () => new Response('asset') } };
 const ctx = { waitUntil: (p) => p };
-const O = 'https://linkbuilder.cyprusairways.com';
+const O = 'https://linkbuilder.cyprusairways.cy';
 const post = (body, h = {}) => worker.fetch(new Request(O + '/api/shorten', { method: 'POST', headers: { 'content-type': 'application/json', origin: O, ...h }, body: JSON.stringify(body) }), env, ctx);
 const dest = 'https://book.cyprusairways.com/booking/dl?step=flights&search=LCA.BCN.2027-01-17*BCN.LCA.2027-01-20&adults=1&discount=PROMOTION:BCN2027&utm_source=newsletter';
 
@@ -32,7 +32,15 @@ r = await post({ destination: 'http://book.cyprusairways.com/x' }); ok(r.status 
 r = await post({ destination: dest, slashtag: 'bad tag!' }); ok(r.status === 400, 'bad slashtag refused');
 r = await post({ destination: dest, slashtag: 'taken' }); d = await r.json(); ok(r.status === 409 && /already used/.test(d.error), 'taken slashtag explained');
 r = await post({ destination: dest }, { origin: 'https://other.site' }); ok(r.status === 403, 'other origin refused');
-r = await worker.fetch(new Request(O + '/api/shorten', { method: 'POST', body: JSON.stringify({ destination: dest }) }), { ...env, REBRANDLY_API_KEY: '' }, ctx); ok(r.status === 500, 'missing key reported');
-r = await worker.fetch(new Request(O + '/api/domains'), { ...env, ACCESS_AUD: 'aud', ACCESS_TEAM_DOMAIN: 'x.cloudflareaccess.com' }, ctx); ok(r.status === 401, 'access check blocks requests without a token');
+r = await worker.fetch(new Request(O + '/api/shorten', { method: 'POST', headers: { origin: O }, body: JSON.stringify({ destination: dest }) }), { ...env, REBRANDLY_API_KEY: '' }, ctx); ok(r.status === 500, 'missing key reported');
+r = await worker.fetch(new Request(O + '/api/domains'), { ...env, REQUIRE_ACCESS: 'true', ACCESS_AUD: 'aud', ACCESS_TEAM_DOMAIN: 'x.cloudflareaccess.com' }, ctx); ok(r.status === 401, 'access check blocks requests without a token');
 r = await worker.fetch(new Request(O + '/api/nope'), env, ctx); ok(r.status === 404, 'unknown api path 404');
+r = await worker.fetch(new Request('https://linkbuilder.cyprusairways.com/api/domains'), env, ctx); ok(r.status === 404, 'other host refused');
+r = await worker.fetch(new Request('https://linkbuilder.x.workers.dev/api/shorten', { method: 'POST', headers: { origin: 'https://linkbuilder.x.workers.dev' }, body: JSON.stringify({ destination: dest }) }), env, ctx); ok(r.status === 404, 'workers.dev host refused');
+r = await worker.fetch(new Request(O + '/api/shorten', { method: 'POST', body: JSON.stringify({ destination: dest }) }), env, ctx); ok(r.status === 403, 'POST without Origin refused (scripts, curl)');
+r = await worker.fetch(new Request(O + '/api/domains', { headers: { 'sec-fetch-site': 'cross-site' } }), env, ctx); ok(r.status === 403, 'cross-site browser call refused');
+r = await worker.fetch(new Request(O + '/api/domains', { headers: { 'sec-fetch-site': 'same-origin' } }), env, ctx); ok(r.status === 200, 'same-origin browser call allowed');
+const { REQUIRE_ACCESS, ...prod } = env;
+r = await worker.fetch(new Request(O + '/api/domains'), prod, ctx); ok(r.status === 503, 'API off until Access is configured (default)');
+r = await worker.fetch(new Request('http://localhost:8787/api/domains'), env, ctx); ok(r.status === 200, 'localhost works for wrangler dev');
 process.exit(fail);

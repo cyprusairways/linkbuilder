@@ -2,7 +2,7 @@
 
 Builds deep links into the PROS booking engine at `book.cyprusairways.com`, adds UTM tags for Google Analytics, and turns the result into a short branded link with Rebrandly.
 
-Lives at **https://linkbuilder.cyprusairways.com** as a Cloudflare Worker on the It@cyprusairways.com account (zone `cyprusairways.com`).
+Lives at **https://linkbuilder.cyprusairways.cy** as a Cloudflare Worker on the It@cyprusairways.com account (zone `cyprusairways.cy`).
 
 | Step | What it does | Where it runs |
 |---|---|---|
@@ -42,14 +42,16 @@ Static files are served straight from Cloudflare's asset cache; the Worker only 
 
 Run on a Mac with Node 20+.
 
-### 1. Put Cloudflare Access in front (before the first deploy)
+### 1. Put Cloudflare Access in front
 
 Zero Trust dashboard → **Access → Applications → Add an application → Self-hosted**
 
-- Application domain: `linkbuilder.cyprusairways.com`
+- Application domain: `linkbuilder.cyprusairways.cy`
 - Policy: **Allow**, include **Emails ending in** `@cyprusairways.com` (or an Entra ID group)
-- Login method: Microsoft Entra ID if it's set up in Zero Trust, otherwise One-time PIN
-- After saving, copy the **Application Audience (AUD) tag** and your team domain (`<team>.cloudflareaccess.com`) into `ACCESS_AUD` and `ACCESS_TEAM_DOMAIN` in `wrangler.jsonc`. The Worker then also checks the sign-in on every API call.
+- Login method: One-time PIN (the only one set up today). Microsoft Entra ID can be added under Zero Trust → Settings → Authentication.
+- After saving, copy the **Application Audience (AUD) tag** into `ACCESS_AUD` in `wrangler.jsonc` and deploy again. The team domain (`calm-art-1ba3.cloudflareaccess.com`) is already set.
+
+Until `ACCESS_AUD` is filled in, the page works but short links are switched off (the API answers 503).
 
 ### 2. Deploy and add the Rebrandly key
 
@@ -79,12 +81,13 @@ npm run deploy
 ## Local development
 
 ```bash
-cp .dev.vars.example .dev.vars   # add the Rebrandly key in .dev.vars (git-ignored)
+cp .dev.vars.example .dev.vars   # add the Rebrandly key in .dev.vars (git-ignored); sign-in is off locally
 npm run dev                      # http://localhost:8787, step 3 works against the real Rebrandly API
 ```
 
 ## Notes
 
+- The API only answers on `linkbuilder.cyprusairways.cy`, only to the page itself (same-origin browser calls; other sites, scripts and `curl` are refused), and only after Access sign-in.
 - `/api/shorten` only accepts `https` links to Cyprus Airways domains, so the key can't be used to shorten other sites.
 - Each **Create short link** makes a new Rebrandly link. The page reuses a short link it already made in the same browser for the same URL and domain.
 - Only `lang=en` and `pointOfSale=CY` have been tested against the booking engine.

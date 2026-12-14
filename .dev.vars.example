@@ -1,2 +1,4 @@
 # Copy to .dev.vars for `npm run dev` (that file is git-ignored). Never commit the real key.
 REBRANDLY_API_KEY=
+# No Cloudflare Access sign-in on localhost
+REQUIRE_ACCESS=false

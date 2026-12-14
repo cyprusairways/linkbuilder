@@ -19,8 +19,22 @@ export default {
     // assets.run_worker_first sends only /api/* here; anything else is a static file.
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
 
-    if (env.ACCESS_AUD && env.ACCESS_TEAM_DOMAIN && !(await verifyAccess(req, env))) {
-      return json({ error: 'Not signed in. Reload the page to sign in again.' }, 401);
+    // Only our own host, and only the page itself (same-origin browser calls), may use the API.
+    const host = env.APP_HOST || 'linkbuilder.cyprusairways.cy';
+    const local = /^(localhost|127\.0\.0\.1)$/.test(url.hostname);
+    if (!local && url.hostname !== host) return json({ error: 'Not found.' }, 404);
+    const origin = req.headers.get('origin');
+    const site = req.headers.get('sec-fetch-site');
+    if (origin && origin !== url.origin) return json({ error: 'Requests must come from the link builder page.' }, 403);
+    if (site && site !== 'same-origin') return json({ error: 'Requests must come from the link builder page.' }, 403);
+    if (req.method !== 'GET' && !origin) return json({ error: 'Requests must come from the link builder page.' }, 403);
+
+    // Sign-in through Cloudflare Access is required unless REQUIRE_ACCESS is "false" (local dev only).
+    if (env.REQUIRE_ACCESS !== 'false') {
+      if (!env.ACCESS_AUD || !env.ACCESS_TEAM_DOMAIN) {
+        return json({ error: 'Sign-in (Cloudflare Access) is not set up yet, so short links are switched off.' }, 503);
+      }
+      if (!(await verifyAccess(req, env))) return json({ error: 'Not signed in. Reload the page to sign in again.' }, 401);
     }
     if (!env.REBRANDLY_API_KEY) return json({ error: 'REBRANDLY_API_KEY is not set on the Worker.' }, 500);
 
@@ -52,8 +66,6 @@ async function domains(env, ctx, url) {
 }
 
 async function shorten(req, env, url) {
-  const origin = req.headers.get('origin');
-  if (origin && origin !== url.origin) return json({ error: 'Requests must come from the link builder page.' }, 403);
   if (Number(req.headers.get('content-length') || 0) > 8192) return json({ error: 'Request too large.' }, 413);
 
   let b;
@@ -92,8 +104,8 @@ async function shorten(req, env, url) {
   return json({ id: data.id, shortUrl: /^https?:\/\//.test(s) ? s : `https://${s}`, slashtag: data.slashtag, domain: data.domain && data.domain.fullName });
 }
 
-// Optional second check behind Cloudflare Access: verifies the Access JWT on
-// /api/* when ACCESS_TEAM_DOMAIN and ACCESS_AUD are set. Signing keys are cached.
+// Second check behind Cloudflare Access: verifies the Access JWT on /api/*
+// against ACCESS_TEAM_DOMAIN and ACCESS_AUD. Signing keys are cached for an hour.
 let certs = null;
 let certsAt = 0;
 const b64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(s.length / 4) * 4, '=')), (c) => c.charCodeAt(0));
